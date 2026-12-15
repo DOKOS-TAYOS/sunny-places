@@ -32,20 +32,51 @@ This means the app is especially helpful for identifying sunny slopes, parks, vi
 
 ## Run Locally
 
-On Windows PowerShell:
+Install Git and Python 3.12 or newer. An Internet connection is needed for installation and for live map, weather and place data.
+
+### User installation
+
+On Windows (PowerShell)
 
 ```powershell
-.\.venv\Scripts\pip.exe install -e .[dev]
-.\.venv\Scripts\streamlit.exe run app.py
+git clone https://github.com/DOKOS-TAYOS/sunny-places.git
+Set-Location sunny-places
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-On Linux:
+On Linux or macOS (Bash)
 
 ```bash
+git clone https://github.com/DOKOS-TAYOS/sunny-places.git
+cd sunny-places
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -e .[dev]
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
+
+Use the equivalent Python executable if you have a newer supported version. Open the local URL printed by Streamlit in your browser. Press Ctrl+C in the terminal to stop the server. Activate the environment again before starting it in a new terminal.
+
+### Development installation
+
+After creating and activating the environment above, install the editable package and development tools from the repository directory.
+
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+```
+
+### Example
+
+Search for **Parque del Retiro, Madrid**, choose a date and local time, and inspect the map and ranked places. Scores are estimates based on weather and terrain; building and tree shadows are not modeled precisely.
 
 ## Deploy on Streamlit Community Cloud
 
